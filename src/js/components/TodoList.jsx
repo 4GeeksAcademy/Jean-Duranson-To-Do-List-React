@@ -6,9 +6,9 @@ const TodoList = () => {
     const [todos, setTodos] = useState([]);
     const [inputValue, setInputValue] = useState("");
 
-    const handleKeyDown = (e) => {
+    const handleKeyDown = (event) => {
         const newTodo = inputValue.trim();
-        if (e.key === "Enter" && newTodo !== "") {
+        if (event.key === "Enter" && newTodo !== "") {
             setTodos([...todos, newTodo]);
             setInputValue("");
         }
@@ -33,7 +33,7 @@ const TodoList = () => {
                                     className="form-control border-0 custom-input py-3 px-4"
                                     placeholder="What needs to be done?"
                                     value={inputValue}
-                                    onChange={(e) => setInputValue(e.target.value)}
+                                    onChange={(event) => setInputValue(event.target.value)}
                                     onKeyDown={handleKeyDown}
                                 />
                             </li>
